@@ -16,30 +16,16 @@ st.markdown("""
     <style>
         .block-container { padding-top: 1.5rem; }
         
-        /* Container modification */
-        [data-testid="stMetric"] { 
-            background-color: #ffffff !important; 
-            padding: 14px; 
-            border-radius: 6px; 
-            border: 1px solid #dee2e6 !important; 
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-        }
-        
-        /* Force text labels to dark charcoal */
-        [data-testid="stMetricLabel"] p {
-            color: #495057 !important;
-            font-weight: 500 !important;
-        }
-        
-        /* Force values/numbers to solid black/dark grey */
+        /* Allow KPI values to fit comfortably without truncating */
         [data-testid="stMetricValue"] div {
-            color: #111111 !important;
-            font-weight: 700 !important;
+            font-size: 1.4rem !important;
+            white-space: normal !important;
+            overflow-wrap: break-word !important;
         }
     </style>
 """, unsafe_allow_html=True)
 
-st.title("🏭 GSFC Ltd. — Industrial Segment Production Suite")
+st.title(" GSFC Ltd. — Industrial Segment Production Suite")
 st.markdown("**Enterprise Decision Support System** | Synced to Asset Telemetry & National Chemical Capacity Baselines.")
 
 # --- 2. DATA IMPORT LAYER (WITH ROBUST ERROR HANDLING) ---
@@ -61,12 +47,12 @@ st.sidebar.image("https://www.gsfclimited.com/content/images/logo.png", width=16
 st.sidebar.header("🕹️ Global Plant Control Room")
 
 # Segment Focus Filter
-st.sidebar.subheader("🎯 Focus Area")
+st.sidebar.subheader(" Focus Area")
 available_groups = df_chem['Group'].unique().tolist()
 selected_groups = st.sidebar.multiselect("Filter Industrial Segments", default=available_groups, options=available_groups)
 
 # Energy Utility Segment (Tied to GAIL Pricing frameworks)
-st.sidebar.subheader("🔥 Energy Utilities Overhead")
+st.sidebar.subheader(" Energy Utilities Overhead")
 gas_tariff = st.sidebar.slider(
     "GAIL Domestic Natural Gas Tariff ($/MMBtu)", 
     min_value=4.0, max_value=16.0, value=7.2, step=0.1,
@@ -74,7 +60,7 @@ gas_tariff = st.sidebar.slider(
 )
 
 # Market Cost Matrix
-st.sidebar.subheader("📈 Raw Material Market Desk")
+st.sidebar.subheader(" Raw Material Market Desk")
 col_side1, col_side2 = st.sidebar.columns(2)
 with col_side1:
     benzene_cost = st.number_input("Benzene (₹/KG)", min_value=40, max_value=250, value=92)
@@ -82,7 +68,7 @@ with col_side2:
     capro_price = st.number_input("Caprolactam (₹/KG)", min_value=100, max_value=350, value=180)
 
 # Telemetry Tweaks mapped to the Manufacturing Dataset scales
-st.sidebar.subheader("⚙️ Live Telemetry Feeds")
+st.sidebar.subheader(" Live Telemetry Feeds")
 mfg_material_mean = float(df_mfg['Material_Used'].mean())
 mfg_energy_mean = float(df_mfg['Energy_Consumption'].mean())
 
@@ -97,9 +83,9 @@ sim_energy_consumption = st.sidebar.slider(
 
 # --- 4. MULTI-TAB ARCHITECTURE LAYOUT ---
 tab1, tab2, tab3 = st.tabs([
-    "🚀 Real-Time Optimization Engine", 
-    "📈 Historical Capacity Analytics", 
-    "🔍 Shopfloor Asset Telemetry"
+    " Real-Time Optimization Engine", 
+    " Historical Capacity Analytics", 
+    " Shopfloor Asset Telemetry"
 ])
 
 # ==========================================
@@ -127,7 +113,7 @@ with tab1:
     calculated_capro_margin = capro_price - total_cost_capro
 
     # KPI Metric Grid Ribbon
-    col_m1, col_m2, col_m3, col_m4 = st.columns(4)
+    col_m1, col_m2, col_m3, col_m4 = st.columns([1.4, 1, 1, 1])
     with col_m1:
         st.metric("ML Asset State", ml_status)
     with col_m2:
@@ -142,7 +128,7 @@ with tab1:
     else: st.error(ml_desc)
 
     # Production Grid Target Generator Engine
-    st.subheader("📋 Suggested Dynamic Target Matrix")
+    st.subheader(" Suggested Dynamic Target Matrix")
     
     numeric_years = [col for col in df_chem.columns if col.isdigit()]
     latest_year_col = numeric_years[-1] if numeric_years else df_chem.columns[-1]
