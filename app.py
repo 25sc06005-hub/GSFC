@@ -7,7 +7,6 @@ import os
 # --- 1. PAGE CONFIGURATION & CORPORATE STYLING ---
 st.set_page_config(
     page_title="GSFC Ltd. | Enterprise Optimization Suite",
-    page_icon="🏭",
     layout="wide"
 )
 
@@ -25,7 +24,7 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-st.title(" GSFC Ltd. — Industrial Segment Production Suite")
+st.header(" GSFC Ltd. — Industrial Segment Production Suite")
 st.markdown("**Enterprise Decision Support System** | Synced to Asset Telemetry & National Chemical Capacity Baselines.")
 
 # --- 2. DATA IMPORT LAYER (WITH ROBUST ERROR HANDLING) ---
@@ -44,7 +43,7 @@ df_chem, df_mfg = load_and_compile_datasets()
 
 # --- 3. GLOBAL SIDEBAR PLANT CONTROLS ---
 st.sidebar.image("https://www.gsfclimited.com/content/images/logo.png", width=160)
-st.sidebar.header("🕹️ Global Plant Control Room")
+st.sidebar.header(" Global Plant Control Room")
 
 # Segment Focus Filter
 st.sidebar.subheader(" Focus Area")
