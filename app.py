@@ -24,7 +24,7 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-st.header(" GSFC Ltd. — Industrial Segment Production")
+st.header(" GSFC Ltd.: Industrial Segment Production")
 st.markdown("**Enterprise Decision Support System** | Synced to Asset Telemetry & National Chemical Capacity Baselines.")
 
 # --- 2. DATA IMPORT LAYER (WITH ROBUST ERROR HANDLING) ---
