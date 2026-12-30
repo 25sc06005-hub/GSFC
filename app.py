@@ -6,7 +6,7 @@ import os
 
 # --- 1. PAGE CONFIGURATION & CORPORATE STYLING ---
 st.set_page_config(
-    page_title="GSFC Ltd. | Enterprise Optimization Suite",
+    page_title="GSFC Ltd. | Enterprise Optimization",
     layout="wide"
 )
 
@@ -24,7 +24,7 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-st.header(" GSFC Ltd. — Industrial Segment Production Suite")
+st.header(" GSFC Ltd. — Industrial Segment Production")
 st.markdown("**Enterprise Decision Support System** | Synced to Asset Telemetry & National Chemical Capacity Baselines.")
 
 # --- 2. DATA IMPORT LAYER (WITH ROBUST ERROR HANDLING) ---
